@@ -1,8 +1,8 @@
 # Inference Comparison Benchmark Results
 
-**Generated:** 2026-12-03  
-**Commit:** `e9e7e578`  
-**Runner:** runnervm0j63q · 4 CPUs @ 3243 MHz  
+**Generated:** 2026-12-09  
+**Commit:** `517264f1`  
+**Runner:** ip-10-0-130-228 · 4 CPUs @ 3909 MHz  
 **Build:** Release · `-O3 -march=native`
 
 > Throughput in weight-elements/second (higher is better).  
@@ -13,36 +13,36 @@
 
 | N | FP32 | FP16-sim | Int8 | T81 Scalar | T81 NEON | NEON vs FP32 | NEON vs Int8 |
 |---|------|----------|------|------------|----------|--------------|--------------|
-| 64 | 1.90 Gops/s | 749.20 Mops/s | 7.96 Gops/s | 1.29 Gops/s | N/A | N/A | N/A |
-| 256 | 1.36 Gops/s | 820.70 Mops/s | 8.48 Gops/s | 1.33 Gops/s | N/A | N/A | N/A |
-| 1,024 | 1.12 Gops/s | 819.15 Mops/s | 8.61 Gops/s | 1.36 Gops/s | N/A | N/A | N/A |
-| 4,096 | 1.08 Gops/s | 841.24 Mops/s | 8.65 Gops/s | 1.39 Gops/s | N/A | N/A | N/A |
-| 16,384 | 1.07 Gops/s | 840.92 Mops/s | 8.65 Gops/s | 1.38 Gops/s | N/A | N/A | N/A |
+| 64 | 3.66 Gops/s | 918.48 Mops/s | 9.87 Gops/s | 1.16 Gops/s | N/A | N/A | N/A |
+| 256 | 2.65 Gops/s | 981.45 Mops/s | 10.13 Gops/s | 1.35 Gops/s | N/A | N/A | N/A |
+| 1,024 | 2.06 Gops/s | 958.70 Mops/s | 10.20 Gops/s | 1.40 Gops/s | N/A | N/A | N/A |
+| 4,096 | 1.96 Gops/s | 963.52 Mops/s | 10.24 Gops/s | 1.42 Gops/s | N/A | N/A | N/A |
+| 16,384 | 1.93 Gops/s | 962.39 Mops/s | 10.24 Gops/s | 1.42 Gops/s | N/A | N/A | N/A |
 
 ## Matrix Multiply (1×N · N×N → 1×N)
 
 | N | FP32 | FP16-sim | Int8 | T81 Scalar | T81 NEON | NEON vs FP32 | NEON vs Int8 |
 |---|------|----------|------|------------|----------|--------------|--------------|
-| 64 | 8.74 Gops/s | 2.35 Gops/s | 9.94 Gops/s | 1.20 Gops/s | N/A | N/A | N/A |
-| 128 | 11.25 Gops/s | 2.38 Gops/s | 10.30 Gops/s | 1.29 Gops/s | N/A | N/A | N/A |
-| 256 | 11.43 Gops/s | 2.40 Gops/s | 10.50 Gops/s | 1.35 Gops/s | N/A | N/A | N/A |
-| 512 | 11.72 Gops/s | 2.40 Gops/s | 11.03 Gops/s | 1.33 Gops/s | N/A | N/A | N/A |
+| 64 | 18.28 Gops/s | 4.06 Gops/s | 12.24 Gops/s | 3.37 Gops/s | N/A | N/A | N/A |
+| 128 | 15.01 Gops/s | 4.21 Gops/s | 12.91 Gops/s | 3.41 Gops/s | N/A | N/A | N/A |
+| 256 | 10.85 Gops/s | 4.30 Gops/s | 13.24 Gops/s | 3.43 Gops/s | N/A | N/A | N/A |
+| 512 | 17.68 Gops/s | 4.32 Gops/s | 13.44 Gops/s | 3.24 Gops/s | N/A | N/A | N/A |
 
 ## Scaled Dot-Product Attention (head_dim=64)
 
 | Seq len | FP32 | T81 Ternary | T81 vs FP32 |
 |---------|------|-------------|-------------|
-| 32 | 1.49 Gops/s | 824.14 Mops/s | **0.55×** |
-| 64 | 1.50 Gops/s | 836.18 Mops/s | **0.56×** |
-| 128 | 1.42 Gops/s | 857.63 Mops/s | **0.60×** |
+| 32 | 2.48 Gops/s | 1.14 Gops/s | **0.46×** |
+| 64 | 2.44 Gops/s | 1.12 Gops/s | **0.46×** |
+| 128 | 2.62 Gops/s | 1.15 Gops/s | **0.44×** |
 
 ## Transformer Layer Forward Pass (dim=256, heads=4, mlp=512)
 
 | Seq len | FP32 (tok/s) | T81 Ternary (tok/s) | T81 vs FP32 |
 |---------|-------------|---------------------|-------------|
-| 32 | 17085 ops/s | 2081 ops/s | **0.12×** |
-| 64 | 15421 ops/s | 2038 ops/s | **0.13×** |
-| 128 | 12694 ops/s | 1807 ops/s | **0.14×** |
+| 32 | 17634 ops/s | 2404 ops/s | **0.14×** |
+| 64 | 16772 ops/s | 2337 ops/s | **0.14×** |
+| 128 | 14944 ops/s | 2286 ops/s | **0.15×** |
 
 ## Weight Loading — Memory Efficiency
 
